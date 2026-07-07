@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>FRANZZ MENU</title>
+  <!-- Font & Ikon -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(145deg, #0b0e1a 0%, #141b2b 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .card {
+      max-width: 480px;
+      width: 100%;
+      background: rgba(22, 28, 46, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 48px 48px 36px 36px;
+      padding: 30px 24px 40px;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(255, 215, 0, 0.15);
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      transition: all 0.2s ease;
+    }
+
+    /* === PROFIL & JUDUL === */
+    .profile-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .avatar-wrapper {
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f7b731, #f5a623);
+      padding: 4px;
+      box-shadow: 0 10px 25px rgba(245, 166, 35, 0.4);
+      margin-bottom: 14px;
+      transition: transform 0.25s;
+    }
+
+    .avatar-wrapper:hover {
+      transform: scale(1.02);
+    }
+
+    .avatar-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 3px solid #0b0e1a;
+      display: block;
+      background: #1e263b;
+    }
+
+    .brand-title {
+      font-size: 2.1rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      background: linear-gradient(to right, #f7d875, #f5b342, #f7d875);
+      background-size: 200%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 20px rgba(245, 179, 66, 0.25);
+      animation: shimmer 4s infinite linear;
+      margin-top: 2px;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 0% center; }
+      100% { background-position: 200% center; }
+    }
+
+    .sub-headline {
+      color: #aab3cf;
+      font-weight: 400;
+      font-size: 0.9rem;
+      letter-spacing: 1px;
+      margin-top: 2px;
+      border-bottom: 1px dashed rgba(255, 215, 0, 0.2);
+      padding-bottom: 8px;
+    }
+
+    /* === TOMBOL UTAMA (GRID) === */
+    .button-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin: 24px 0 30px;
+    }
+
+    .btn-buy {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 60px;
+      border: none;
+      background: linear-gradient(135deg, #1f2940, #162035);
+      color: #f0f3fa;
+      font-size: 1.1rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: all 0.2s ease;
+      cursor: pointer;
+      text-decoration: none;
+      border: 1px solid rgba(255, 215, 0, 0.15);
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-buy i {
+      font-size: 1.5rem;
+      width: 32px;
+      text-align: center;
+      color: #f7c948;
+      transition: transform 0.2s;
+    }
+
+    .btn-buy span {
+      flex: 1;
+      text-align: center;
+    }
+
+    /* Warna ikon khusus */
+    .btn-buy .fa-whatsapp { color: #25D366; }
+    .btn-buy .fa-telegram-plane { color: #26A5E4; }
+    .btn-buy .fa-globe { color: #4fc3f7; }
+    .btn-buy .fa-instagram { color: #E4405F; }
+    .btn-buy .fa-tiktok { color: #ffffff; text-shadow: 0 0 6px #ff0050; }
+    .btn-buy .fa-link { color: #b388ff; }
+
+    /* Efek hover & active */
+    .btn-buy:hover {
+      transform: translateY(-3px);
+      background: linear-gradient(135deg, #263156, #1b253f);
+      border-color: #f7c948;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.7), 0 0 15px rgba(247, 201, 72, 0.2);
+    }
+
+    .btn-buy:active {
+      transform: scale(0.97);
+      transition: 0.05s;
+    }
+
+    .btn-buy .badge-new {
+      position: absolute;
+      right: 14px;
+      background: #f7c948;
+      color: #0b0e1a;
+      font-size: 0.6rem;
+      font-weight: 800;
+      padding: 2px 10px;
+      border-radius: 30px;
+      letter-spacing: 0.5px;
+    }
+
+    /* === TOMBOL SALURAN WA === */
+    .channel-section {
+      margin: 12px 0 6px;
+    }
+
+    .btn-channel {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 60px;
+      background: linear-gradient(135deg, #1f2a3a, #141d2b);
+      color: #e8edf5;
+      font-size: 1rem;
+      font-weight: 600;
+      border: 1px solid rgba(37, 211, 102, 0.35);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
+      transition: all 0.2s;
+      cursor: pointer;
+      text-decoration: none;
+      width: 100%;
+      letter-spacing: 0.3px;
+    }
+
+    .btn-channel i {
+      font-size: 1.8rem;
+      color: #25D366;
+    }
+
+    .btn-channel:hover {
+      background: linear-gradient(135deg, #1f3d2e, #152b1f);
+      border-color: #25D366;
+      transform: scale(1.01);
+      box-shadow: 0 8px 25px rgba(37, 211, 102, 0.25);
+    }
+
+    .btn-channel:active {
+      transform: scale(0.97);
+    }
+
+    /* === FOOTER === */
+    .footer-note {
+      text-align: center;
+      margin-top: 28px;
+      font-size: 0.7rem;
+      color: #4f5b7a;
+      letter-spacing: 0.8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      padding-top: 18px;
+    }
+
+    .footer-note i {
+      color: #f7c948;
+      margin: 0 4px;
+    }
+
+    /* penyesuaian untuk mobile */
+    @media (max-width: 440px) {
+      .card { padding: 20px 16px 30px; }
+      .brand-title { font-size: 1.8rem; }
+      .btn-buy { font-size: 1rem; padding: 14px 16px; }
+      .btn-channel { font-size: 0.95rem; padding: 14px 16px; }
+      .avatar-wrapper { width: 90px; height: 90px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card">
+
+  <!-- PROFIL & NAMA -->
+  <div class="profile-section">
+    <div class="avatar-wrapper">
+      <!-- GANTI src dengan foto profil kamu -->
+      <img src="https://files.catbox.moe/nsifgl.jpg" alt="Foto Profil FRANZZ">
+    </div>
+    <div class="brand-title">FRANZZ MENU</div>
+    <div class="sub-headline"><i class="fas fa-crown" style="color: #f7c948; margin-right: 6px;"></i> pilih aksimu</div>
+  </div>
+
+  <!-- TOMBOL BELI -->
+  <div class="button-grid">
+
+    <!-- 1. BUY VIA WHATSAPP -->
+    <a href="https://wa.me/6283874575892?text=Halo%20Franzz%2C%20saya%20ingin%20order" target="_blank" class="btn-buy" rel="noopener noreferrer">
+      <i class="fab fa-whatsapp"></i>
+      <span>BUY VIA WHATSAPP</span>
+      <i class="fas fa-chevron-right" style="font-size: 0.9rem; opacity: 0.5; color: #aab3cf;"></i>
+    </a>
+
+    <!-- 2. BUY VIA TELEGRAM -->
+    <a href="https://t.me/Franzzunyil" target="_blank" class="btn-buy" rel="noopener noreferrer">
+      <i class="fab fa-telegram-plane"></i>
+      <span>BUY VIA TELEGRAM</span>
+      <i class="fas fa-chevron-right" style="font-size: 0.9rem; opacity: 0.5; color: #aab3cf;"></i>
+    </a>
+
+    <!-- 3. BUY VIA FHATSAPP (link) -->
+    <a href="https://franzzstore.github.io/fhatsapp/" target="_blank" class="btn-buy" rel="noopener noreferrer">
+      <i class="fas fa-globe"></i>
+      <span>BUY VIA FHATSAPP</span>
+      <i class="fas fa-chevron-right" style="font-size: 0.9rem; opacity: 0.5; color: #aab3cf;"></i>
+    </a>
+
+    <!-- 4. BUY VIA INSTAGRAM -->
+    <a href="https://www.instagram.com/franzzstore?igsh=MWl2eTZtbDBhb3B6ZQ==" target="_blank" class="btn-buy" rel="noopener noreferrer">
+      <i class="fab fa-instagram"></i>
+      <span>BUY VIA INSTAGRAM</span>
+      <i class="fas fa-chevron-right" style="font-size: 0.9rem; opacity: 0.5; color: #aab3cf;"></i>
+    </a>
+
+    <!-- 5. BUY VIA TIKTOK -->
+    <a href="https://www.tiktok.com/@franzzonly0" target="_blank" class="btn-buy" rel="noopener noreferrer">
+      <i class="fab fa-tiktok"></i>
+      <span>BUY VIA TIKTOK</span>
+      <i class="fas fa-chevron-right" style="font-size: 0.9rem; opacity: 0.5; color: #aab3cf;"></i>
+    </a>
+
+    <!-- 6. BUY VIA WEBSITE -->
+    <a href="https://franzzstore.base44.app/" target="_blank" class="btn-buy" rel="noopener noreferrer">
+      <i class="fas fa-link"></i>
+      <span>BUY VIA WEBSITE</span>
+      <i class="fas fa-chevron-right" style="font-size: 0.9rem; opacity: 0.5; color: #aab3cf;"></i>
+    </a>
+  </div>
+
+  <!-- TOMBOL SALURAN WHATSAPP (terpisah) -->
+  <div class="channel-section">
+    <a href="https://whatsapp.com/channel/0029VbCNqba2P59gttAYbv1Q" target="_blank" class="btn-channel" rel="noopener noreferrer">
+      <i class="fab fa-whatsapp"></i>
+      <span>📢 SALURAN WHATSAPP</span>
+      <i class="fas fa-arrow-right" style="color: #25D366; font-size: 1.2rem;"></i>
+    </a>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer-note">
+    <i class="fas fa-bolt"></i> FRANZZ STORE  •  all in one <i class="fas fa-bolt"></i>
+  </div>
+
+</div>
+
+<!-- (opsional) tidak ada javascript interaktif karena semua tombol adalah link langsung -->
+</body>
+</html>
